@@ -238,7 +238,7 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="cerrarModal('modal-enviar')">Cerrar</button>
 </div></div>
 
-<nav>
+<nav id="nav" style="display:none">
 <button class="act" onclick="ir('p-inicio',this)">🏠<br>Inicio</button>
 <button onclick="ir('p-cuentas',this)">💳<br>Cuentas</button>
 <button class="plus" onclick="abrirModal('modal-scan')">+</button>
@@ -248,7 +248,7 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 
 <script>
 let ojo=true, saldoFinal=128450.72;
-function desbloquear(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';animarSaldo();crearQR();}
+function desbloquear(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';document.getElementById('nav').style.display='flex';animarSaldo();crearQR();}
 function animarSaldo(){let el=document.getElementById('saldo'),inicio=0,tiempo=1200,paso=saldoFinal/(tiempo/20);let i=setInterval(()=>{inicio+=paso;if(inicio>=saldoFinal){inicio=saldoFinal;clearInterval(i);}el.textContent='€ '+inicio.toLocaleString('es-ES',{minimumFractionDigits:2});},20);}
 function toggleOjo(){ojo=!ojo;document.getElementById('saldo').textContent=ojo?'€ 128,450.72':'€ ••••••';}
 function ir(id,btn){document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('act'));document.getElementById(id).classList.add('act');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('act'));btn.classList.add('act');window.scrollTo(0,0);}
