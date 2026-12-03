@@ -1,51 +1,59 @@
-![TRINITY BANK SHIELD](IMG-20251106-WA0074.jpeg)
-# TRINITY BANK SHIELD
+🛡️ TRINITY BANK SHIELD
+Demo interactiva - Simulación visual para portafolio
 
-### THIS IS NOT AN ANTIVIRUS.
-### This is real-time defense for banks.
+Demo · Simulación · Sin datos reales · Sin cámara real
 
-**Intelligent Cybersecurity for a Safer Financial World**
+TRINITY
+Estado
+Versión
 
-> Detects • Analyzes • Responds • Protects
+✨ ¿Qué es?
+TRINITY BANK SHIELD es una demo móvil de un dashboard bancario simulado, con diseño Azul Rey + Dorado, pensada para mostrar UI premium, interacción y flujo completo sin usar datos reales.
 
-TRINITY BANK SHIELD is a real-time defense system for banks.
-It doesn't wait for the attack to notify you. It watches, analyzes, and blocks before it affects operations.
+No es un banco real. Todos los números, cuentas y transacciones son simulados.
 
----
+📱 Lo que incluye
+Pantalla de bloqueo
+🔓 Desbloqueo con huella (Demo)
+Entrar sin huella
+Inicio
+Saldo Total €128,450.72 con animación y ojito 👁️ para ocultar
+Tarjeta virtual Azul Rey + Dorado que se voltea al tocarla
+Mini tarjetas: Transacciones Hoy, Agentes Activos, LOGOS, Seguridad
+Transferencia con QR - Escanear QR / Mi QR
+Meta de ahorro €10,000 - 68%
+Mensaje de CAIRN
+Cuentas
+Cuenta Principal, Cuenta Ahorro, Cuenta Agentes IA
+Botón + Nueva cuenta demo
+Transacciones
+Buscador y lista de transacciones simuladas
+Pagar con QR
+Agentes IA
+🪨 CAIRN
+🎨 ARTEX
+⬠ PENTAGI
+🤖 CIBERESTRIKE AI
+Seguridad
+Firewall activo, AES-256, 0 incidentes
+Simular escaneo
+QR
+Mi QR con código simulado
+Escáner con marco dorado y láser animado
+Transferencia simulada exitosa
+🎨 Colores
+Azul Rey: #0B1E4A / #1E3A8A
+Azul Noche: #050A1F / #071224
+Dorado: #FFD700 / #FACC15
+Sin turquesa, sin V2
+🚀 Cómo verlo en vivo
+Ve a Settings > Pages en este repo
+En Branch elige main y carpeta / (root)
+Dale Save
+Abre: https://zalemjeruz47-design.github.io/trinity-bank-shield/
+O abre el archivo index.html directo en tu navegador.
 
-## Four Agents. One Mission: Protect What Matters.
-
-| Agent | Role | What it does |
-| :--- | :--- | :--- |
-| **LOGOS** | Surveillance | Detects anomalous patterns |
-| **SOPHIA** | Analysis | Evaluates and classifies risk |
-| **PNEUMA** | Response | Activates defense protocols |
-| **SHIELD** | Protection | Blocks, isolates and verifies |
-
----
-
-## Key Features
-
-- Secure simulation
-- Complete logging
-- Real-time monitoring
-- Automated response
-- Zero Trust architecture
-- Honeypot for attacker detection
-- Full audit trail
-
-## Tech Stack
-
-- **Language:** Go
-- **Architecture:** Multi-agent system
-- **Focus:** Banking security
-
-## Vision
-
-> LOGOS watches. SOPHIA analyzes. PNEUMA blocks. SHIELD protects.
->
-> Four agents. One mission: protect what matters.
-
----
-**LOGOS TEOLÓGICA**
-**Developed with Go**
+🛠️ Tecnologías
+HTML + CSS + JavaScript puro
+Sin librerías externas
+100% responsive móvil
