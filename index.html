@@ -82,7 +82,7 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 .meta-bar div{height:100%;width:68%;background:linear-gradient(90deg,#FFD700,#FACC15)}
 .lock{max-width:430px;margin:0 auto;padding:40px 20px;text-align:center}
 .lock .escudo{font-size:80px}
-</style>
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#FFD700;color:#000;font-weight:bold;padding:12px 18px;border-radius:99px;z-index:999;opacity:0;pointer-events:none;transition:.3s;max-width:90%;text-align:center;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)} .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style>
 </head>
 <body>
 <!-- PANTALLA BLOQUEO -->
@@ -131,7 +131,7 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 </div>
 </div>
 </div>
-<div class="small-btns"><button onclick="alert('Tarjeta congelada (Demo)')">Congelar</button><button onclick="alert('Detalles (Demo)')">Detalles</button><button onclick="alert('Límite (Demo)')">Límite</button></div>
+<div class="small-btns"><button onclick="toast('Tarjeta congelada')">Congelar</button><button onclick="toast('Detalles de tarjeta')">Detalles</button><button onclick="toast('Limite actualizado')">Límite</button></div>
 </div>
 
 <div class="grid">
@@ -164,7 +164,7 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <h3>Meta: €10,000 - 68%</h3>
 <div class="meta-bar"><div></div></div>
 <p style="font-size:13px">Faltan €3,200 · Vas muy bien</p>
-<p style="font-size:13px;background:#12295E;padding:10px;border-radius:10px">🤖 CAIRN: Detecté un gasto alto hoy, ¿quieres revisarlo? <button class="btn btn-gold" style="padding:6px 10px;margin-top:6px" onclick="alert('Revisando gasto (Demo)')">Revisar</button></p>
+<p style="font-size:13px;background:#12295E;padding:10px;border-radius:10px">🤖 CAIRN: Detecté un gasto alto hoy, ¿quieres revisarlo? <button class="btn btn-gold" style="padding:6px 10px;margin-top:6px" onclick="toast('Revisando gasto...')">Revisar</button></p>
 </div>
 <p style="text-align:center;font-size:10px;color:#64748B">Demo · Simulación</p>
 </div>
@@ -175,14 +175,14 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <p>Cuenta Principal<br><b style="color:#FFD700">€128,450.72</b></p><hr>
 <p>Cuenta Ahorro<br><b>€42,300.00</b></p><hr>
 <p>Cuenta Agentes IA<br><b>€8,750.50</b></p>
-<button class="btn btn-gold" style="width:100%;margin-top:10px" onclick="alert('Nueva cuenta demo creada')">+ Nueva cuenta demo</button>
+<button class="btn btn-gold" style="width:100%;margin-top:10px" onclick="toast('Nueva cuenta demo creada')">+ Nueva cuenta demo</button>
 </div>
 </div>
 
 <!-- TRANSACCIONES -->
 <div id="p-trans" class="pantalla">
 <div class="card"><h3>Transacciones</h3>
-<input placeholder="Buscar por nombre..." oninput="alert('Buscador demo')">
+<input placeholder="Buscar por nombre..." oninput="filtrarTrans(this.value)">
 <p>8 transacciones simuladas</p>
 <div class="trans"><span>Transferencia</span><b>-€ 1,200</b></div>
 <div class="trans"><span>Depósito</span><b class="verde">+€ 3,500</b></div>
@@ -193,10 +193,10 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <!-- AGENTES -->
 <div id="p-ia" class="pantalla">
 <div class="card"><h3>Agentes IA</h3>
-<p>🪨 CAIRN - Activo <button onclick="alert('Reporte CAIRN (Demo)')">Ver reporte</button></p><hr>
-<p>🎨 ARTEX - Activo <button onclick="alert('Reporte ARTEX (Demo)')">Ver reporte</button></p><hr>
-<p>⬠ PENTAGI - Activo <button onclick="alert('Reporte PENTAGI (Demo)')">Ver reporte</button></p><hr>
-<p>🤖 CIBERESTRIKE AI - Activo <button onclick="alert('Reporte CIBER (Demo)')">Ver reporte</button></p>
+<p>🪨 CAIRN - Activo <button onclick="toast('Reporte CAIRN listo')">Ver reporte</button></p><hr>
+<p>🎨 ARTEX - Activo <button onclick="toast('Reporte ARTEX listo')">Ver reporte</button></p><hr>
+<p>⬠ PENTAGI - Activo <button onclick="toast('Reporte PENTAGI listo')">Ver reporte</button></p><hr>
+<p>🤖 CIBERESTRIKE AI - Activo <button onclick="toast('Reporte CIBER listo')">Ver reporte</button></p>
 </div>
 </div>
 
@@ -204,7 +204,7 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <div id="p-seg" class="pantalla">
 <div class="card"><h3>Seguridad Escudo Activo</h3>
 <p>✅ Firewall activo</p><p>✅ AES-256 activo</p><p>✅ 0 incidentes en 24h</p>
-<button class="btn btn-gold" style="width:100%" onclick="alert('Escaneo completo: 0 amenazas (Demo)')">Simular escaneo</button>
+<button class="btn btn-gold" style="width:100%" onclick="toast('Escaneo completo: 0 amenazas')">Simular escaneo</button>
 <p style="font-size:12px;margin-top:10px">Último análisis: Hoy 14:25 - Nivel: Alto</p>
 </div>
 </div>
@@ -217,7 +217,7 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <h3 style="text-align:center">Mi QR</h3>
 <div class="qr-fake" id="qr"></div>
 <p style="text-align:center">TRINITY MEMBER<br>TRINITY •••• 2026</p>
-<button class="btn btn-gold" style="width:100%" onclick="alert('QR compartido (Demo)')">Compartir QR (Demo)</button>
+<button class="btn btn-gold" style="width:100%" onclick="toast('QR compartido')">Compartir QR (Demo)</button>
 <button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="cerrarModal('modal-miqr')">Cerrar</button>
 </div></div>
 
@@ -226,7 +226,7 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <div class="scanner"><div class="laser"></div><div style="text-align:center;margin-top:100px;color:#FFD700">Apunta al QR</div></div>
 <p style="text-align:center;font-size:12px">Galería · Linterna · Historial (Demo)</p>
 <p style="text-align:center;font-size:12px">Protección activa - Cifrado de extremo a extremo</p>
-<button class="btn btn-gold" style="width:100%" onclick="cerrarModal('modal-scan');alert('QR detectado: TRINITY MEMBER •••• 8842 - Transferencia simulada exitosa')">Simular detección</button>
+<button class="btn btn-gold" style="width:100%" onclick="qrTransfer()">Simular detección</button>
 <button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="cerrarModal('modal-scan')">Cerrar</button>
 </div></div>
 
@@ -259,12 +259,13 @@ function desbloquear(){document.getElementById('lock').style.display='none';docu
 function animarSaldo(){let el=document.getElementById('saldo');let inicio=0;let paso=saldoActual/60;let i=setInterval(function(){inicio+=paso;if(inicio>=saldoActual){inicio=saldoActual;clearInterval(i);}el.textContent='EUR '+inicio.toLocaleString('es-ES',{minimumFractionDigits:2});},20);}
 function toggleOjo(){ojo=!ojo;actualizarSaldo();}
 function ir(id,btn){document.querySelectorAll('.pantalla').forEach(function(p){p.classList.remove('act');});document.getElementById(id).classList.add('act');document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');window.scrollTo(0,0);}
-function abrirModal(id){document.getElementById(id).classList.add('show');}
+function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show');},2500);} function filtrarTrans(txt){let items=document.querySelectorAll('#listaTrans .trans');items.forEach(function(it){it.style.display=it.textContent.toLowerCase().includes(txt.toLowerCase())?'flex':'none';});} function abrirModal(id){document.getElementById(id).classList.add('show');}
 function cerrarModal(id){document.getElementById(id).classList.remove('show');}
 function crearQR(){let q=document.getElementById('qr');if(!q||q.children.length>0)return;for(let i=0;i<81;i++){let d=document.createElement('div');if(Math.random()>0.5)d.classList.add('on');q.appendChild(d);}}
 function agregarTransaccion(tipo,monto,dest){let hora=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});let esEnvio=tipo==='enviar';let signo=esEnvio?'-':'+';let clase=esEnvio?'':'verde';let html='<div class="trans"><span>'+(esEnvio?'Envio a ':'Recibido de ')+dest+'<br><small>Hoy '+hora+' - Completado</small></span><b class="'+clase+'">'+signo+fmt(monto)+'</b></div>';let rec=document.getElementById('listaRecientes');if(rec)rec.insertAdjacentHTML('afterbegin',html);let lt=document.getElementById('listaTrans');if(lt)lt.insertAdjacentHTML('afterbegin',html);totalTransCount++;hoyCount++;let tt=document.getElementById('totalTrans');if(tt)tt.textContent=totalTransCount;let th=document.getElementById('transHoy');if(th)th.textContent=hoyCount;}
-function hacerTransferencia(){let raw=document.getElementById('montoEnvio').value.trim();if(raw.includes(',')){raw=raw.replace(/\./g,'').replace(',','.');}else if(/^\d+\.\d{3}$/.test(raw)){raw=raw.replace('.','');}let monto=parseFloat(raw);let dest=document.getElementById('destEnvio').value.trim()||'Sin nombre';let tipo=document.getElementById('tipoEnvio').value;let msg=document.getElementById('msgEnvio');if(!monto||monto<=0){msg.textContent='Pon un monto valido, ej: 250';return;}if(tipo==='enviar'&&monto>saldoActual){msg.textContent='Saldo insuficiente para esta demo';return;}if(tipo==='enviar')saldoActual-=monto;else saldoActual+=monto;actualizarSaldo();agregarTransaccion(tipo,monto,dest);document.getElementById('montoEnvio').value='';document.getElementById('destEnvio').value='';msg.textContent='';cerrarModal('modal-enviar');alert('Listo - Nuevo saldo: '+fmt(saldoActual));}
-function qrTransfer(){let monto=150;saldoActual-=monto;actualizarSaldo();agregarTransaccion('enviar',monto,'TRINITY MEMBER 8842 QR');cerrarModal('modal-scan');alert('QR detectado - Pagaste 150 - Nuevo saldo: '+fmt(saldoActual));}
+function hacerTransferencia(){let raw=document.getElementById('montoEnvio').value.trim();if(raw.includes(',')){raw=raw.replace(/\./g,'').replace(',','.');}else if(/^\d+\.\d{3}$/.test(raw)){raw=raw.replace('.','');}let monto=parseFloat(raw);let dest=document.getElementById('destEnvio').value.trim()||'Sin nombre';let tipo=document.getElementById('tipoEnvio').value;let msg=document.getElementById('msgEnvio');if(!monto||monto<=0){msg.textContent='Pon un monto valido, ej: 250';return;}if(tipo==='enviar'&&monto>saldoActual){msg.textContent='Saldo insuficiente para esta demo';return;}if(tipo==='enviar')saldoActual-=monto;else saldoActual+=monto;actualizarSaldo();agregarTransaccion(tipo,monto,dest);document.getElementById('montoEnvio').value='';document.getElementById('destEnvio').value='';msg.textContent='';cerrarModal('modal-enviar');toast('Listo - Nuevo saldo: '+fmt(saldoActual));}
+function qrTransfer(){let monto=150;saldoActual-=monto;actualizarSaldo();agregarTransaccion('enviar',monto,'TRINITY MEMBER 8842 QR');cerrarModal('modal-scan');toast('QR detectado - Pagaste 150 - Nuevo saldo: '+fmt(saldoActual));}
 </script>
+<div id="toast" class="toast"></div>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
 </html>
