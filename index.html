@@ -135,7 +135,7 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 </div>
 
 <div class="grid">
-<div class="mini">Transacciones Hoy<br><b id="transHoy">342</b><br><small style="color:#4ADE80">+9.4%</small></div>
+<div class="mini">Transacciones Hoy<br><b>342</b><br><small style="color:#4ADE80">+9.4%</small></div>
 <div class="mini">Agentes Activos<br><b>12</b><br><small>8 IA - 4 Humanos</small></div>
 <div class="mini">LOGOS<br><b style="color:#4ADE80">Activo</b><br><small>v - Última act. 14:20</small></div>
 <div class="mini">Seguridad<br><b>Alto</b><br><small>0 incidentes</small></div>
@@ -154,11 +154,11 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 </div>
 
 <div class="card">
-<h3>Operaciones Recientes</h3><div id="listaRecientes">
+<h3>Operaciones Recientes</h3>
 <div class="trans"><span>Transferencia saliente<br><small>Innovate S.L. · 14:32</small></span><b>-€ 1,200.00</b></div>
 <div class="trans"><span>Depósito<br><small>TechNova · 13:10</small></span><b class="verde">+€ 3,500.00</b></div>
 <div class="trans"><span>Pago proveedor<br><small>Servicios Cloud · 09:22</small></span><b class="amar">-€ 420.50 · Pendiente</b></div>
-</div></div>
+</div>
 
 <div class="card">
 <h3>Meta: €10,000 - 68%</h3>
@@ -183,9 +183,9 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <div id="p-trans" class="pantalla">
 <div class="card"><h3>Transacciones</h3>
 <input placeholder="Buscar por nombre..." oninput="alert('Buscador demo')">
-<p><span id="totalTrans">8</span> transacciones simuladas</p><div id="listaTrans">
+<p>8 transacciones simuladas</p>
 <div class="trans"><span>Transferencia</span><b>-€ 1,200</b></div>
-<div class="trans"><span>Depósito</span><b class="verde">+€ 3,500</b></div></div>
+<div class="trans"><span>Depósito</span><b class="verde">+€ 3,500</b></div>
 <button class="btn btn-gold" style="width:100%;margin-top:10px" onclick="abrirModal('modal-scan')">Pagar con QR</button>
 </div>
 </div>
@@ -226,21 +226,19 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <div class="scanner"><div class="laser"></div><div style="text-align:center;margin-top:100px;color:#FFD700">Apunta al QR</div></div>
 <p style="text-align:center;font-size:12px">Galería · Linterna · Historial (Demo)</p>
 <p style="text-align:center;font-size:12px">Protección activa - Cifrado de extremo a extremo</p>
-<button class="btn btn-gold" style="width:100%" onclick="qrTransfer()">Simular detección</button>
+<button class="btn btn-gold" style="width:100%" onclick="cerrarModal('modal-scan');alert('QR detectado: TRINITY MEMBER •••• 8842 - Transferencia simulada exitosa')">Simular detección</button>
 <button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="cerrarModal('modal-scan')">Cerrar</button>
 </div></div>
 
 <div id="modal-enviar" class="modal"><div class="modal-box">
 <h3>Enviar / Recibir</h3>
-<select id="tipoEnvio" style="width:100%;padding:13px;margin:8px 0;border-radius:12px;background:#0A1733;color:#fff;border:1px solid #333"><option value="enviar">Enviar - resta del saldo</option><option value="recibir">Recibir - suma al saldo</option></select>
-<input id="montoEnvio" type="number" placeholder="Monto €  Ej: 250">
-<input id="destEnvio" placeholder="Destinatario  Ej: María">
-<p id="msgEnvio" style="font-size:13px;color:#FACC15"></p>
-<button class="btn btn-gold" style="width:100%" onclick="hacerTransferencia()">Transferir</button>
+<input placeholder="Monto €">
+<input placeholder="Destinatario">
+<button class="btn btn-gold" style="width:100%" onclick="cerrarModal('modal-enviar');alert('✅ Transferencia simulada exitosa')">Transferir</button>
 <button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="cerrarModal('modal-enviar')">Cerrar</button>
 </div></div>
 
-<nav id="nav" style="display:none">
+<nav>
 <button class="act" onclick="ir('p-inicio',this)">🏠<br>Inicio</button>
 <button onclick="ir('p-cuentas',this)">💳<br>Cuentas</button>
 <button class="plus" onclick="abrirModal('modal-scan')">+</button>
@@ -249,47 +247,22 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 </nav>
 
 <script>
-let ojo=true, saldoFinal=128450.72, saldoActual=128450.72, totalTransCount=8, hoyCount=342;
-function fmt(n){return '€ '+n.toLocaleString('es-ES',{minimumFractionDigits:2});}
-function actualizarSaldo(){document.getElementById('saldo').textContent=ojo?fmt(saldoActual):'€ ••••••';}
-function agregarTransaccion(tipo,monto,dest){
-  let hora=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-  let esEnvio=tipo==='enviar';
-  let signo=esEnvio?'-':'+';
-  let clase=esEnvio?'':'verde';
-  let html='<div class="trans"><span>'+(esEnvio?'Envío a ':'Recibido de ')+dest+'<br><small>Hoy '+hora+' · Completado</small></span><b class="'+clase+'">'+signo+fmt(monto)+'</b></div>';
-  let rec=document.getElementById('listaRecientes'); if(rec) rec.insertAdjacentHTML('afterbegin',html);
-  let lt=document.getElementById('listaTrans'); if(lt) lt.insertAdjacentHTML('afterbegin',html);
-  totalTransCount++; hoyCount++;
-  let tt=document.getElementById('totalTrans'); if(tt) tt.textContent=totalTransCount;
-  let th=document.getElementById('transHoy'); if(th) th.textContent=hoyCount;
-}
-function hacerTransferencia(){
-  let monto=parseFloat(document.getElementById('montoEnvio').value);
-  let dest=document.getElementById('destEnvio').value.trim()||'Sin nombre';
-  let tipo=document.getElementById('tipoEnvio').value;
-  let msg=document.getElementById('msgEnvio');
-  if(!monto||monto<=0){msg.textContent='Pon un monto válido, ej: 250';return;}
-  if(tipo==='enviar'&&monto>saldoActual){msg.textContent='Saldo insuficiente para esta demo';return;}
-  if(tipo==='enviar') saldoActual-=monto; else saldoActual+=monto;
-  actualizarSaldo(); agregarTransaccion(tipo,monto,dest);
-  document.getElementById('montoEnvio').value=''; document.getElementById('destEnvio').value=''; msg.textContent='';
-  cerrarModal('modal-enviar');
-  alert('✅ Listo! '+(tipo==='enviar'?'Enviaste ':'Recibiste ')+fmt(monto)+' '+(tipo==='enviar'?'a ':'de ')+dest+'\nNuevo saldo: '+fmt(saldoActual)+'\nYa aparece en Transacciones.');
-}
-function qrTransfer(){
-  let monto=150; saldoActual-=monto; actualizarSaldo(); agregarTransaccion('enviar',monto,'TRINITY MEMBER •••• 8842 (QR)');
-  cerrarModal('modal-scan');
-  alert('✅ QR detectado: TRINITY MEMBER •••• 8842\nPagaste € 150.00 con QR\nNuevo saldo: '+fmt(saldoActual)+'\nYa aparece en Transacciones.');
-}
-let ojo=true, saldoFinal=128450.72;
+let ojo=true;
+let saldoActual=128450.72;
+let totalTransCount=8;
+let hoyCount=342;
+function fmt(n){return 'EUR '+n.toLocaleString('es-ES',{minimumFractionDigits:2});}
+function actualizarSaldo(){document.getElementById('saldo').textContent=ojo?fmt(saldoActual):'EUR ...';}
 function desbloquear(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';document.getElementById('nav').style.display='flex';animarSaldo();crearQR();}
-function animarSaldo(){let el=document.getElementById('saldo'),inicio=0,tiempo=1200,paso=saldoFinal/(tiempo/20);let i=setInterval(()=>{inicio+=paso;if(inicio>=saldoActual){inicio=saldoActual;clearInterval(i);}el.textContent='€ '+inicio.toLocaleString('es-ES',{minimumFractionDigits:2});},20);}
+function animarSaldo(){let el=document.getElementById('saldo');let inicio=0;let paso=saldoActual/60;let i=setInterval(function(){inicio+=paso;if(inicio>=saldoActual){inicio=saldoActual;clearInterval(i);}el.textContent='EUR '+inicio.toLocaleString('es-ES',{minimumFractionDigits:2});},20);}
 function toggleOjo(){ojo=!ojo;actualizarSaldo();}
-function ir(id,btn){document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('act'));document.getElementById(id).classList.add('act');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('act'));btn.classList.add('act');window.scrollTo(0,0);}
+function ir(id,btn){document.querySelectorAll('.pantalla').forEach(function(p){p.classList.remove('act');});document.getElementById(id).classList.add('act');document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('act');});btn.classList.add('act');window.scrollTo(0,0);}
 function abrirModal(id){document.getElementById(id).classList.add('show');}
 function cerrarModal(id){document.getElementById(id).classList.remove('show');}
-function crearQR(){let q=document.getElementById('qr');for(let i=0;i<81;i++){let d=document.createElement('div');if(Math.random()>0.5)d.classList.add('on');q.appendChild(d);}}
+function crearQR(){let q=document.getElementById('qr');if(!q||q.children.length>0)return;for(let i=0;i<81;i++){let d=document.createElement('div');if(Math.random()>0.5)d.classList.add('on');q.appendChild(d);}}
+function agregarTransaccion(tipo,monto,dest){let hora=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});let esEnvio=tipo==='enviar';let signo=esEnvio?'-':'+';let clase=esEnvio?'':'verde';let html='<div class="trans"><span>'+(esEnvio?'Envio a ':'Recibido de ')+dest+'<br><small>Hoy '+hora+' - Completado</small></span><b class="'+clase+'">'+signo+fmt(monto)+'</b></div>';let rec=document.getElementById('listaRecientes');if(rec)rec.insertAdjacentHTML('afterbegin',html);let lt=document.getElementById('listaTrans');if(lt)lt.insertAdjacentHTML('afterbegin',html);totalTransCount++;hoyCount++;let tt=document.getElementById('totalTrans');if(tt)tt.textContent=totalTransCount;let th=document.getElementById('transHoy');if(th)th.textContent=hoyCount;}
+function hacerTransferencia(){let monto=parseFloat(document.getElementById('montoEnvio').value);let dest=document.getElementById('destEnvio').value.trim()||'Sin nombre';let tipo=document.getElementById('tipoEnvio').value;let msg=document.getElementById('msgEnvio');if(!monto||monto<=0){msg.textContent='Pon un monto valido, ej: 250';return;}if(tipo==='enviar'&&monto>saldoActual){msg.textContent='Saldo insuficiente para esta demo';return;}if(tipo==='enviar')saldoActual-=monto;else saldoActual+=monto;actualizarSaldo();agregarTransaccion(tipo,monto,dest);document.getElementById('montoEnvio').value='';document.getElementById('destEnvio').value='';msg.textContent='';cerrarModal('modal-enviar');alert('Listo - Nuevo saldo: '+fmt(saldoActual));}
+function qrTransfer(){let monto=150;saldoActual-=monto;actualizarSaldo();agregarTransaccion('enviar',monto,'TRINITY MEMBER 8842 QR');cerrarModal('modal-scan');alert('QR detectado - Pagaste 150 - Nuevo saldo: '+fmt(saldoActual));}
 </script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
 </html>
