@@ -135,7 +135,7 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 </div>
 
 <div class="grid">
-<div class="mini">Transacciones Hoy<br><b>342</b><br><small style="color:#4ADE80">+9.4%</small></div>
+<div class="mini">Transacciones Hoy<br><b id="transHoy">342</b><br><small style="color:#4ADE80">+9.4%</small></div>
 <div class="mini">Agentes Activos<br><b>12</b><br><small>8 IA - 4 Humanos</small></div>
 <div class="mini">LOGOS<br><b style="color:#4ADE80">Activo</b><br><small>v - Última act. 14:20</small></div>
 <div class="mini">Seguridad<br><b>Alto</b><br><small>0 incidentes</small></div>
@@ -154,11 +154,11 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 </div>
 
 <div class="card">
-<h3>Operaciones Recientes</h3>
+<h3>Operaciones Recientes</h3><div id="listaRecientes">
 <div class="trans"><span>Transferencia saliente<br><small>Innovate S.L. · 14:32</small></span><b>-€ 1,200.00</b></div>
 <div class="trans"><span>Depósito<br><small>TechNova · 13:10</small></span><b class="verde">+€ 3,500.00</b></div>
 <div class="trans"><span>Pago proveedor<br><small>Servicios Cloud · 09:22</small></span><b class="amar">-€ 420.50 · Pendiente</b></div>
-</div>
+</div></div>
 
 <div class="card">
 <h3>Meta: €10,000 - 68%</h3>
@@ -183,9 +183,9 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <div id="p-trans" class="pantalla">
 <div class="card"><h3>Transacciones</h3>
 <input placeholder="Buscar por nombre..." oninput="alert('Buscador demo')">
-<p>8 transacciones simuladas</p>
+<p><span id="totalTrans">8</span> transacciones simuladas</p><div id="listaTrans">
 <div class="trans"><span>Transferencia</span><b>-€ 1,200</b></div>
-<div class="trans"><span>Depósito</span><b class="verde">+€ 3,500</b></div>
+<div class="trans"><span>Depósito</span><b class="verde">+€ 3,500</b></div></div>
 <button class="btn btn-gold" style="width:100%;margin-top:10px" onclick="abrirModal('modal-scan')">Pagar con QR</button>
 </div>
 </div>
@@ -226,15 +226,17 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 <div class="scanner"><div class="laser"></div><div style="text-align:center;margin-top:100px;color:#FFD700">Apunta al QR</div></div>
 <p style="text-align:center;font-size:12px">Galería · Linterna · Historial (Demo)</p>
 <p style="text-align:center;font-size:12px">Protección activa - Cifrado de extremo a extremo</p>
-<button class="btn btn-gold" style="width:100%" onclick="cerrarModal('modal-scan');alert('QR detectado: TRINITY MEMBER •••• 8842 - Transferencia simulada exitosa')">Simular detección</button>
+<button class="btn btn-gold" style="width:100%" onclick="qrTransfer()">Simular detección</button>
 <button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="cerrarModal('modal-scan')">Cerrar</button>
 </div></div>
 
 <div id="modal-enviar" class="modal"><div class="modal-box">
 <h3>Enviar / Recibir</h3>
-<input placeholder="Monto €">
-<input placeholder="Destinatario">
-<button class="btn btn-gold" style="width:100%" onclick="cerrarModal('modal-enviar');alert('✅ Transferencia simulada exitosa')">Transferir</button>
+<select id="tipoEnvio" style="width:100%;padding:13px;margin:8px 0;border-radius:12px;background:#0A1733;color:#fff;border:1px solid #333"><option value="enviar">Enviar - resta del saldo</option><option value="recibir">Recibir - suma al saldo</option></select>
+<input id="montoEnvio" type="number" placeholder="Monto €  Ej: 250">
+<input id="destEnvio" placeholder="Destinatario  Ej: María">
+<p id="msgEnvio" style="font-size:13px;color:#FACC15"></p>
+<button class="btn btn-gold" style="width:100%" onclick="hacerTransferencia()">Transferir</button>
 <button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="cerrarModal('modal-enviar')">Cerrar</button>
 </div></div>
 
@@ -247,10 +249,43 @@ nav .plus{width:52px;height:52px;border-radius:50%;background:#FFD700;color:#000
 </nav>
 
 <script>
+let ojo=true, saldoFinal=128450.72, saldoActual=128450.72, totalTransCount=8, hoyCount=342;
+function fmt(n){return '€ '+n.toLocaleString('es-ES',{minimumFractionDigits:2});}
+function actualizarSaldo(){document.getElementById('saldo').textContent=ojo?fmt(saldoActual):'€ ••••••';}
+function agregarTransaccion(tipo,monto,dest){
+  let hora=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+  let esEnvio=tipo==='enviar';
+  let signo=esEnvio?'-':'+';
+  let clase=esEnvio?'':'verde';
+  let html='<div class="trans"><span>'+(esEnvio?'Envío a ':'Recibido de ')+dest+'<br><small>Hoy '+hora+' · Completado</small></span><b class="'+clase+'">'+signo+fmt(monto)+'</b></div>';
+  let rec=document.getElementById('listaRecientes'); if(rec) rec.insertAdjacentHTML('afterbegin',html);
+  let lt=document.getElementById('listaTrans'); if(lt) lt.insertAdjacentHTML('afterbegin',html);
+  totalTransCount++; hoyCount++;
+  let tt=document.getElementById('totalTrans'); if(tt) tt.textContent=totalTransCount;
+  let th=document.getElementById('transHoy'); if(th) th.textContent=hoyCount;
+}
+function hacerTransferencia(){
+  let monto=parseFloat(document.getElementById('montoEnvio').value);
+  let dest=document.getElementById('destEnvio').value.trim()||'Sin nombre';
+  let tipo=document.getElementById('tipoEnvio').value;
+  let msg=document.getElementById('msgEnvio');
+  if(!monto||monto<=0){msg.textContent='Pon un monto válido, ej: 250';return;}
+  if(tipo==='enviar'&&monto>saldoActual){msg.textContent='Saldo insuficiente para esta demo';return;}
+  if(tipo==='enviar') saldoActual-=monto; else saldoActual+=monto;
+  actualizarSaldo(); agregarTransaccion(tipo,monto,dest);
+  document.getElementById('montoEnvio').value=''; document.getElementById('destEnvio').value=''; msg.textContent='';
+  cerrarModal('modal-enviar');
+  alert('✅ Listo! '+(tipo==='enviar'?'Enviaste ':'Recibiste ')+fmt(monto)+' '+(tipo==='enviar'?'a ':'de ')+dest+'\nNuevo saldo: '+fmt(saldoActual)+'\nYa aparece en Transacciones.');
+}
+function qrTransfer(){
+  let monto=150; saldoActual-=monto; actualizarSaldo(); agregarTransaccion('enviar',monto,'TRINITY MEMBER •••• 8842 (QR)');
+  cerrarModal('modal-scan');
+  alert('✅ QR detectado: TRINITY MEMBER •••• 8842\nPagaste € 150.00 con QR\nNuevo saldo: '+fmt(saldoActual)+'\nYa aparece en Transacciones.');
+}
 let ojo=true, saldoFinal=128450.72;
 function desbloquear(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';document.getElementById('nav').style.display='flex';animarSaldo();crearQR();}
-function animarSaldo(){let el=document.getElementById('saldo'),inicio=0,tiempo=1200,paso=saldoFinal/(tiempo/20);let i=setInterval(()=>{inicio+=paso;if(inicio>=saldoFinal){inicio=saldoFinal;clearInterval(i);}el.textContent='€ '+inicio.toLocaleString('es-ES',{minimumFractionDigits:2});},20);}
-function toggleOjo(){ojo=!ojo;document.getElementById('saldo').textContent=ojo?'€ 128,450.72':'€ ••••••';}
+function animarSaldo(){let el=document.getElementById('saldo'),inicio=0,tiempo=1200,paso=saldoFinal/(tiempo/20);let i=setInterval(()=>{inicio+=paso;if(inicio>=saldoActual){inicio=saldoActual;clearInterval(i);}el.textContent='€ '+inicio.toLocaleString('es-ES',{minimumFractionDigits:2});},20);}
+function toggleOjo(){ojo=!ojo;actualizarSaldo();}
 function ir(id,btn){document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('act'));document.getElementById(id).classList.add('act');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('act'));btn.classList.add('act');window.scrollTo(0,0);}
 function abrirModal(id){document.getElementById(id).classList.add('show');}
 function cerrarModal(id){document.getElementById(id).classList.remove('show');}
